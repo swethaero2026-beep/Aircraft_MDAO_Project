@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+aircraft_mdao_out/
+main_out/
+run_integrated_analysis_out/
+src/structural_analysis.pycode
+src/structural_analysis_backup.py
