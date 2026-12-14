@@ -162,7 +162,7 @@ The integrated analysis produced the following relative errors:
 | Drag derivative | \(1.114738 \times 10^{-10}\) |
 | Lift derivative | \(3.798555 \times 10^{-12}\) |
 
-These small differences indicate close agreement between the analytical and finite-difference derivatives for the implemented model.
+These very small relative errors indicate numerical consistency between the derivative calculations used in the OpenMDAO check for the implemented model.
 ## 4. Aerodynamic Optimization Results
 
 The aerodynamic optimization was performed using OpenMDAO and the SLSQP optimization algorithm.
