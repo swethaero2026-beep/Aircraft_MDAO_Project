@@ -48,7 +48,7 @@ st.divider()
 
 # Comparison table
 st.subheader("Performance Comparison")
-st.dataframe(df, use_container_width=True)
+st.dataframe(df, width="stretch")
 
 # Individual performance graphs
 st.subheader("Individual Performance Analysis")
@@ -70,6 +70,74 @@ for parameter in df["Parameter"]:
         text_auto=".3f"
     )
 
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 st.success("Dashboard Updated Using Live MDAO Results!")
+
+# =====================================
+# STRUCTURAL ANALYSIS DASHBOARD
+# =====================================
+
+st.divider()
+
+st.title("Wing Structural Analysis")
+
+# Load structural results
+struct_df = pd.read_csv("results/structural_analysis_results.csv")
+
+st.subheader("Structural Performance Metrics")
+
+s1, s2, s3 = st.columns(3)
+
+s1.metric(
+    "Factor of Safety",
+    f"{struct_df['factor_of_safety'].iloc[0]:.3f}"
+)
+
+s2.metric(
+    "Bending Stress",
+    f"{struct_df['bending_stress_MPa'].iloc[0]:.2f} MPa"
+)
+
+s3.metric(
+    "Tip Deflection",
+    f"{struct_df['tip_deflection_m'].iloc[0]:.3f} m"
+)
+
+s4, s5 = st.columns(2)
+
+s4.metric(
+    "Spar Mass",
+    f"{struct_df['spar_mass_kg'].iloc[0]:.2f} kg"
+)
+
+s5.metric(
+    "Stress Margin",
+    f"{struct_df['stress_margin_MPa'].iloc[0]:.2f} MPa"
+)
+
+st.subheader("Complete Structural Results")
+
+st.dataframe(struct_df, width="stretch")
+st.divider()
+
+st.subheader("Wing Structural Plots")
+
+col1, col2 = st.columns(2)
+
+with col1:
+    st.image(
+        "plots/wing_lift_distribution.png",
+        caption="Elliptical Wing Lift Distribution",
+        width="stretch"
+    )
+
+with col2:
+    st.image(
+        "plots/wing_bending_moment.png",
+        caption="Wing Bending Moment Distribution",
+        width="stretch"
+    )
+
+st.success("MDAO and Structural Analysis Results Loaded!")
+
