@@ -87,30 +87,6 @@ class WingStructuralAnalysis:
              spar_width * spar_height**2 / 6
         )
 
-        # Root section properties
-        root_section_modulus = (
-            self.root_width * self.root_height**2 / 6
-        )
-
-        bending_stress = (
-            bending_moment / root_section_modulus
-        )
-
-        print("\n===== SECTION PROPERTY CHECK =====")
-        print("Root Second Moment:", second_moment[0], "m^4")
-        print("Tip Second Moment:", second_moment[-1], "m^4")
-
-        print("Root Section Modulus:", section_modulus[0], "m^3")
-        print("T ip Section Modulus:", section_modulus[-1], "m^3")
-        # Structural safety calculations
-        factor_of_safety = (
-            self.yield_strength / bending_stress
-        )
-
-        stress_margin = (
-            self.yield_strength - bending_stress
-        )
-
         # Bending moment distribution
         section_moment = np.array([
             np.trapezoid(
@@ -119,7 +95,17 @@ class WingStructuralAnalysis:
             )
             for i in range(len(y))
         ])
-            # Bending Moment Distribution Plot
+        # Spanwise bending stress check
+        spanwise_stress = section_moment / section_modulus
+        max_stress_index = np.argmax(spanwise_stress)
+        bending_stress = float(spanwise_stress[max_stress_index])
+        max_stress_location = float(y[max_stress_index])
+        # Structural safety calculations
+        factor_of_safety = self.yield_strength / bending_stress
+        stress_margin = self.yield_strength - bending_stress
+        print("Maximum Spanwise Stress:", bending_stress / 1e6, "MPa")
+        print("Maximum Stress Location:", max_stress_location, "m")
+        # Bending Moment Distribution Plot
 
         plt.figure(figsize=(9, 5))
         plt.plot(y, section_moment)

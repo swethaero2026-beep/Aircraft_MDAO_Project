@@ -153,7 +153,7 @@ The optimizer adjusts the lift coefficient to minimize drag while satisfying the
 
 ### 3.5 Derivative Verification
 
-Analytical derivatives are checked against finite-difference approximations using OpenMDAO's derivative-checking functionality.
+The aerodynamic model's total derivatives with respect to the lift coefficient were checked using OpenMDAO's derivative-checking functionality. The component partial derivatives are approximated numerically using finite differences (`method='fd'`). Therefore, this is a numerical consistency check, not a verification of independently implemented analytical derivatives. The reported relative errors indicate close agreement between the numerical derivative calculations used in the check.
 
 The integrated analysis produced the following relative errors:
 
@@ -324,7 +324,10 @@ As the load factor increases, the structural loading and bending stress increase
 
 The calculated factor of safety decreases as the applied load increases.
 
-- At load factor 1.0
+- At load factor 1.0, the factor of safety is approximately 1.505, indicating that the calculated stress is below the assumed yield strength.
+- At load factor 1.5, the factor of safety is approximately 1.003, indicating that the spar is close to the assumed yield limit.
+- At load factor 2.0, the factor of safety decreases to approximately 0.753. The calculated stress exceeds the assumed yield strength, indicating that the preliminary spar design is inadequate for this illustrative load case.
+These results are preliminary calculations based on simplified geometry and material assumptions. They do not establish aircraft certification or structural compliance.
 
 ## 7. Results Visualization and Dashboard
 
