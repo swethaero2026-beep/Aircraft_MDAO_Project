@@ -26,7 +26,7 @@ This project demonstrates a computational workflow for preliminary aircraft perf
 1. Develop a Python-based conceptual aircraft analysis framework.
 2. Model aircraft aerodynamic performance using lift and drag equations.
 3. Apply OpenMDAO for constrained aerodynamic optimization.
-4. Verify analytical derivatives using finite-difference calculations.
+4. Check numerical derivative consistency using finite-difference calculations.
 5. Perform preliminary wing structural analysis.
 6. Study the effect of different load factors on structural performance.
 7. Generate engineering plots and CSV result files.
