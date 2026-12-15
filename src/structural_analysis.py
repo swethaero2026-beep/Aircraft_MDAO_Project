@@ -100,6 +100,20 @@ class WingStructuralAnalysis:
         max_stress_index = np.argmax(spanwise_stress)
         bending_stress = float(spanwise_stress[max_stress_index])
         max_stress_location = float(y[max_stress_index])
+        print("Maximum Spanwise Stress:", bending_stress / 1e6, "MPa")
+        print("Maximum Stress Location:", max_stress_location, "m")
+        # Spanwise Stress Distribution Plot
+        plt.figure(figsize=(9, 5))
+        plt.plot(y, spanwise_stress / 1e6)
+
+        plt.xlabel("Distance from Wing Root (m)")
+        plt.ylabel("Bending Stress (MPa)")
+        plt.title("Spanwise Wing Bending Stress Distribution")
+
+        plt.grid(True)
+        plt.savefig("plots/wing_stress_distribution.png")
+        plt.close()
+
         # Structural safety calculations
         factor_of_safety = self.yield_strength / bending_stress
         stress_margin = self.yield_strength - bending_stress
