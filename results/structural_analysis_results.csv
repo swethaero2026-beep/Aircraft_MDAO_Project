@@ -1,2 +1,2 @@
-tip_deflection_m,factor_of_safety,stress_margin_MPa,bending_stress_MPa,spar_mass_kg
-0.7508491831719524,1.5050113954219393,108.71923801668984,215.28076198331016,3900.9602381399995
+total_lift_N,lift_per_wing_N,integrated_load_N,root_bending_moment_Nm,bending_stress_MPa,max_stress_location_m,factor_of_safety,stress_margin_MPa,tip_deflection_m,spar_mass_kg
+588600.0000004246,294300.0000002123,294296.5164042253,1748617.9892094368,107.64038099165508,0.0,3.0100227908438786,216.3596190083449,0.3754245915859762,3900.9602381399995

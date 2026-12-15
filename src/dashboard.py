@@ -72,7 +72,7 @@ for parameter in df["Parameter"]:
     )
 
     st.plotly_chart(fig, width="stretch")
- st.info("Dashboard loaded from saved MDAO results.")
+st.info("Dashboard loaded from saved MDAO results.")
 # =====================================
 # STRUCTURAL ANALYSIS DASHBOARD
 # =====================================

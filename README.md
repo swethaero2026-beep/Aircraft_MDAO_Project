@@ -40,20 +40,20 @@ The optimization reduces drag while satisfying the specified lift constraint.
 ## 6. Wing Structural Analysis
 | Parameter | Result |
 |---|---:|
-| Bending Stress | 215.28 MPa |
-| Factor of Safety | 1.505 |
-| Tip Deflection | 0.751 m |
-| Stress Margin | 108.72 MPa |
+| Bending Stress | 107.64 MPa |
+| Factor of Safety | 3.010 |
+| Tip Deflection | 0.375 m |
+| Stress Margin | 216.36 MPa |
 | Spar Mass | 3900.96 kg |
 | Root Bending Moment | 1748617.99 N.m |
 ## 7. Load Factor Sensitivity Study
 | Load Factor | Stress (MPa) | Factor of Safety | Tip Deflection (m) |
 |---|---:|---:|---:|
-| 1.0 | 215.28 | 1.505 | 0.751 |
-| 1.5 | 322.92 | 1.003 | 1.126 |
-| 2.0 | 430.56 | 0.753 | 1.502 |
+| 1.0 | 107.64 | 3.010 | 0.375 |
+| 1.5 | 161.46 | 2.007 | 0.563 |
+| 2.0 | 215.28 | 1.505 | 0.751 |
 Spar mass remains constant at 3900.96 kg in the current model.
-At load factor 2.0, the calculated factor of safety falls below 1.0, indicating that the assumed spar section requires further structural assessment and improvement.
+At load factor 2.0, the calculated factor of safety is approximately 1.505 under the equal-load-sharing assumption for two spars.
 ## 8. Interactive Dashboard
 The Streamlit dashboard presents:
 - Baseline versus optimized aircraft performance
@@ -78,7 +78,7 @@ This project is a conceptual educational aircraft analysis model.
 - Idealized wing structural representation.
 - Structural calculations depend on assumed material and spar properties.
 - Tip deflection requires further assessment.
-- Factor of Safety falls below 1 at load factor 2.0.
+- Factor of Safety is approximately 1.505 at load factor 2.0 under the equal-load-sharing assumption for two spars.
 - Aerodynamic and structural models require further validation.
 - Results are not validated for flight certification or aircraft production.
 ## 12. Future Improvements

@@ -290,17 +290,17 @@ Where \(\sigma_y\) is the assumed material yield strength.
 | Parameter | Calculated value |
 |---|---:|
 | Root bending moment | 1,748,617.99 N·m |
-| Bending stress | 215.28 MPa |
-| Factor of Safety | 1.505 |
-| Stress margin | 108.72 MPa |
-| Tip deflection | 0.751 m |
+| Bending stress | 107.64 MPa |
+| Factor of Safety | 3.010 |
+| Stress margin | 216.36 MPa |
+| Tip deflection | 0.375 m |
 | Estimated spar mass | 3900.96 kg |
 
 ### 5.4 Structural Interpretation
 
-For the analysed baseline load case, the calculated bending stress is below the assumed yield strength, giving a preliminary factor of safety of approximately 1.505.
+For the analysed baseline load case, the calculated bending stress is below the assumed yield strength, giving a preliminary factor of safety of approximately 3.010 under the model's equal-load-sharing assumption for two spars.
 
-However, the predicted tip deflection is approximately 0.751 m. This requires further investigation against suitable structural stiffness and aeroelastic requirements.
+However, the predicted tip deflection is approximately 0.375 m. This requires further investigation against suitable structural stiffness and aeroelastic requirements.
 
 The estimated spar mass is based on the simplified structural geometry and assumed material density. It does not represent a detailed wing structural mass estimate.
 
@@ -315,9 +315,9 @@ Three load factor cases were analysed: 1.0, 1.5 and 2.0.
 | Parameter | n = 1.0 | n = 1.5 | n = 2.0 |
 |---|---:|---:|---:|
 | Total lift (N) | 588,600 | 882,900 | 1,177,200 |
-| Bending stress (MPa) | 215.28 | 322.92 | 430.56 |
-| Factor of Safety | 1.505 | 1.003 | 0.753 |
-| Tip deflection (m) | 0.751 | 1.126 | 1.502 |
+| Bending stress (MPa) | 107.64 | 161.46 | 215.28 |
+| Factor of Safety | 3.010 | 2.007 | 1.505 |
+| Tip deflection (m) | 0.375 | 0.563 | 0.751 |
 | Spar mass (kg) | 3900.96 | 3900.96 | 3900.96 |
 
 ### 6.2 Engineering Interpretation
@@ -326,9 +326,9 @@ As the load factor increases, the structural loading and bending stress increase
 
 The calculated factor of safety decreases as the applied load increases.
 
-- At load factor 1.0, the factor of safety is approximately 1.505, indicating that the calculated stress is below the assumed yield strength.
-- At load factor 1.5, the factor of safety is approximately 1.003, indicating that the spar is close to the assumed yield limit.
-- At load factor 2.0, the factor of safety decreases to approximately 0.753. The calculated stress exceeds the assumed yield strength, indicating that the preliminary spar design is inadequate for this illustrative load case.
+- At load factor 1.0, the factor of safety is approximately 3.010 under the equal-load-sharing assumption for two spars.
+- At load factor 1.5, the factor of safety is approximately 2.007.
+- At load factor 2.0, the factor of safety is approximately 1.505. These values remain preliminary and do not establish structural compliance.
 These results are preliminary calculations based on simplified geometry and material assumptions. They do not establish aircraft certification or structural compliance.
 
 ## 7. Results Visualization and Dashboard
@@ -404,7 +404,7 @@ This project developed a Python-based conceptual framework for aircraft aerodyna
 
 The OpenMDAO optimization reduced the calculated aerodynamic drag by approximately 2.26% while satisfying the minimum lift constraint.
 
-The structural analysis evaluated bending stress, tip deflection and factor of safety. The load factor sensitivity study identified a reduction in structural safety margin as the applied loading increased. In particular, the calculated factor of safety fell below 1.0 at load factor 2.0.
+The structural analysis evaluated bending stress, tip deflection and factor of safety. The load factor sensitivity study identified a reduction in structural safety margin as the applied loading increased. Under the model's equal-load-sharing assumption for two spars, the calculated factor of safety is approximately 1.505 at load factor 2.0.
 
 The project demonstrates the use of computational tools for preliminary aircraft design studies and provides a foundation for future development of a more comprehensive multidisciplinary optimization framework.
 
