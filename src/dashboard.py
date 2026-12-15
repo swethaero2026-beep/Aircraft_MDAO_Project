@@ -61,19 +61,18 @@ for parameter in df["Parameter"]:
         chart_df.melt(
             id_vars="Parameter",
             var_name="Aircraft",
-            value_name="Value"
+            value_name="Value",
         ),
         x="Aircraft",
         y="Value",
         color="Aircraft",
         title=f"{parameter} Comparison",
-        text_auto=".3f"
+        text_auto=".3f",
+        labels={"Value": parameter, "Aircraft": "Aircraft"}
     )
 
     st.plotly_chart(fig, width="stretch")
-
-st.success("Dashboard Updated Using Live MDAO Results!")
-
+ st.info("Dashboard loaded from saved MDAO results.")
 # =====================================
 # STRUCTURAL ANALYSIS DASHBOARD
 # =====================================
@@ -140,4 +139,46 @@ with col2:
     )
 
 st.success("MDAO and Structural Analysis Results Loaded!")
+# =====================================
+# LOAD FACTOR STUDY
+# =====================================
+
+st.divider()
+st.title("Load Factor Structural Study")
+
+load_df = pd.read_csv("results/load_factor_study.csv")
+
+st.subheader("Structural Response vs Load Factor")
+
+st.dataframe(load_df, width="stretch")
+
+fig_stress = px.line(
+    load_df,
+    x="load_factor",
+    y="bending_stress_MPa",
+    markers=True,
+    title="Bending Stress vs Load Factor",
+    labels={
+        "load_factor": "Load Factor",
+        "bending_stress_MPa": "Bending Stress (MPa)"
+    }
+)
+
+st.plotly_chart(fig_stress, width="stretch")
+
+fig_fos = px.line(
+    load_df,
+    x="load_factor",
+    y="factor_of_safety",
+    markers=True,
+    title="Factor of Safety vs Load Factor",
+    labels={
+        "load_factor": "Load Factor",
+        "factor_of_safety": "Factor of Safety"
+    }
+)
+
+fig_fos.add_hline(y=1.0, line_dash="dash")
+
+st.plotly_chart(fig_fos, width="stretch")
 
