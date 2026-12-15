@@ -237,8 +237,10 @@ The structural model uses a simplified spar representation and a spanwise lift d
 |---|---:|
 | Wingspan | 28.0 m |
 | Lift per wing | 294,300 N |
-| Spar width | 0.15 m |
-| Spar height | 0.30 m |
+| Root spar width | 0.15 m |
+| Root spar height | 0.57 m |
+| Tip spar width | 0.08 m |
+| Tip spar height | 0.30 m |
 | Young's modulus | 70 GPa |
 | Material density | 2700 kg/m³ |
 | Assumed yield strength | 324 MPa |
