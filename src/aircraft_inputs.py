@@ -1,28 +1,43 @@
+
 # AIRCRAFT MDAO PROJECT
-# Aircraft Design Input Parameters
+# Central Aircraft Design Input Parameters
 
-# Aircraft Basic Parameters
-
+# Aircraft identification
 AIRCRAFT_NAME = "Concept Aircraft"
 
-WING_SPAN = 28.0          # metres
-WING_AREA = 92.0          # square metres
-AIRCRAFT_MASS = 60000.0   # kg
+# Geometry
+WING_SPAN = 28.0                 # m
+WING_AREA = 92.0                 # m^2
 
-# Flight Conditions
+# Aircraft mass
+# IMPORTANT:
+# Mass basis has not yet been verified.
+# Do not add calculated spar mass until mass accounting is confirmed.
+AIRCRAFT_MASS = 60000.0          # kg
+AIRCRAFT_MASS_BASIS = "UNVERIFIED"
 
-CRUISE_VELOCITY = 230.0   # m/s
-ALTITUDE = 10000.0        # metres
-AIR_DENSITY = 0.4135      # kg/m^3
+# Flight conditions
+CRUISE_VELOCITY = 230.0          # m/s
+ALTITUDE = 10000.0               # m
+AIR_DENSITY = 0.4135             # kg/m^3
 
-# Aerodynamic Parameters
-
+# Aerodynamic parameters
 LIFT_COEFFICIENT = 0.6
 ZERO_LIFT_DRAG_COEFFICIENT = 0.02
 OSWALD_EFFICIENCY = 0.8
 
-print("Aircraft Design Inputs Loaded Successfully")
-print("Aircraft:", AIRCRAFT_NAME)
-print("Wing Span:", WING_SPAN, "m")
-print("Wing Area:", WING_AREA, "m^2")
-print("Aircraft Mass:", AIRCRAFT_MASS, "kg")
+# Gravity
+GRAVITY = 9.81                   # m/s^2
+
+
+if __name__ == "__main__":
+    print("\n===== AIRCRAFT DESIGN INPUTS =====")
+    print("Aircraft:", AIRCRAFT_NAME)
+    print("Wing Span:", WING_SPAN, "m")
+    print("Wing Area:", WING_AREA, "m^2")
+    print("Aircraft Mass:", AIRCRAFT_MASS, "kg")
+    print("Mass Basis:", AIRCRAFT_MASS_BASIS)
+    print("Cruise Velocity:", CRUISE_VELOCITY, "m/s")
+    print("Altitude:", ALTITUDE, "m")
+    print("Air Density:", AIR_DENSITY, "kg/m^3")
+    print("Gravity:", GRAVITY, "m/s^2")
