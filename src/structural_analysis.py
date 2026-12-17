@@ -180,10 +180,29 @@ class WingStructuralAnalysis:
             section_moment / flexural_rigidity
         )
 
+
         # Euler-Bernoulli cantilever beam approximation
-        tip_deflection = np.trapezoid(
-            curvature * (semi_span - y), y
-        )
+        # Root slope = 0
+        # Root deflection = 0
+
+        slope = np.zeros_like(y)
+        deflection = np.zeros_like(y)
+
+        for i in range(1, len(y)):
+            dy = y[i] - y[i - 1]
+
+            slope[i] = (
+                slope[i - 1]
+                + 0.5 * (curvature[i - 1] + curvature[i]) * dy
+            )
+
+            deflection[i] = (
+                deflection[i - 1]
+                + 0.5 * (slope[i - 1] + slope[i]) * dy
+            )
+
+        tip_deflection = float(deflection[-1])
+
 
         # Spar volume for BOTH spars on ONE wing
         spar_volume_per_wing = np.trapezoid(
