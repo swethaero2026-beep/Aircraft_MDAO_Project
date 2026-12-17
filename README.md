@@ -75,12 +75,18 @@ The Streamlit dashboard presents:
 - Stress comparison graph
 - Factor of Safety graph
 ## 11. Limitations
+
 This project is a conceptual educational aircraft analysis model.
-- Simplified aerodynamic modelling.
-- Idealized wing structural representation.
-- Structural calculations depend on assumed material and spar properties.
-- Tip deflection requires further assessment.
-- Factor of Safety is approximately 1.505 at load factor 2.0 under the equal-load-sharing assumption for two spars.
+
+- Aerodynamic modelling uses simplified assumptions.
+- Wing structural analysis uses an idealized elliptical lift distribution.
+- The structural model assumes two identical spars share the bending moment equally.
+- Equal load sharing has not been independently validated against an actual wing structural layout.
+- Material properties and spar dimensions are assumed and require supporting references.
+- Structural analysis considers bending stress but does not independently validate buckling, fatigue, torsion, or joint strength.
+- Tip deflection requires further assessment against an established allowable limit.
+- Factor of Safety is approximately 3.01 at load factor 1.0 and 1.505 at load factor 2.0, based on the assumed equal-load-sharing model and yield strength.
+- Aircraft mass of 60,000 kg remains unverified.
 - Aerodynamic and structural models require further validation.
 - Results are not validated for flight certification or aircraft production.
 ## 12. Future Improvements
