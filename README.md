@@ -24,7 +24,9 @@ The aerodynamic optimization is implemented using OpenMDAO. Structural calculati
 |---|---:|
 | Wing Span | 28 m |
 | Wing Area | 92 m² |
-| Aircraft Mass | 60,000 kg |
+| Aircraft Mass | 60,000 kg (Assumed
+Unverified) |
+**Mass Assumption:** The aircraft mass of 60,000 kg is a conceptual assumed input and has not been validated through a detailed aircraft weight estimation or mass breakdown.
 | Cruise Velocity | 230 m/s |
 | Air Density | 0.4135 kg/m³ |
 ## 5. Aerodynamic Optimization Results
