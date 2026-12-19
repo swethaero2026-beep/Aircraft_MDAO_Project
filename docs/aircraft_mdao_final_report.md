@@ -376,6 +376,10 @@ The project is organized into the following main directories:
 ## 9. Engineering Limitations
 
 The current project is a preliminary conceptual analysis. The following limitations must be considered:
+- Aircraft mass is assumed as 60,000 kg; its mass basis is unverified.
+- Calculated wing spar mass (7,801.92 kg for both wings) is reported separately.
+- Spar mass is not added to aircraft mass because the existing mass breakdown is unavailable.
+- Aircraft mass closure has not been completed.
 
 1. The aerodynamic model uses a simplified parabolic drag polar.
 2. The aircraft geometry is represented using basic design parameters.

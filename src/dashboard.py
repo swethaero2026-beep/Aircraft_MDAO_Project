@@ -136,12 +136,11 @@ if struct_file.exists():
         "Bending Stress",
         f"{struct_df['bending_stress_MPa'].iloc[0]:.2f} MPa"
     )
-
     s3.metric(
-        "Tip Deflection",
-        f"{struct_df['tip_deflection_m'].iloc[0]:.3f} m"
-    )
-
+    "Calculated Tip Deflection",
+    f"{struct_df['tip_deflection_m'].iloc[0]:.3f} m",
+    help="Allowable deflection limit has not been established. Compliance is not verified."
+)
     s4, s5 = st.columns(2)
 
     s4.metric(
@@ -153,6 +152,13 @@ if struct_file.exists():
         "Stress Margin",
         f"{struct_df['stress_margin_MPa'].iloc[0]:.2f} MPa"
     )
+
+    st.warning(
+        "Deflection compliance: NOT VERIFIED. "
+        "An allowable deflection limit has not yet been established."
+    )
+
+
 
     st.subheader("Complete Structural Results")
     st.dataframe(struct_df, width="stretch")

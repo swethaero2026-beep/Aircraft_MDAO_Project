@@ -1,7 +1,7 @@
 import numpy as np
 import matplotlib.pyplot as plt
 from pathlib import Path
-
+from src.aircraft_inputs import WING_SPAN
 
 class WingStructuralAnalysis:
 
@@ -10,7 +10,7 @@ class WingStructuralAnalysis:
         if total_lift <= 0:
             raise ValueError("Total lift must be positive.")
 
-        self.wing_span = 28.0
+        self.wing_span = WING_SPAN
         self.total_lift = float(total_lift)
 
         # Simplified structural assumptions

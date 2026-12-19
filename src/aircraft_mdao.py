@@ -1,12 +1,11 @@
-
 import openmdao.api as om
 import numpy as np
 import pandas as pd
 
 from pathlib import Path
-from structural_analysis import WingStructuralAnalysis
+from src.structural_analysis import WingStructuralAnalysis
 
-from aircraft_inputs import (
+from src.aircraft_inputs import (
     AIRCRAFT_NAME,
     AIRCRAFT_MASS,
     GRAVITY,
@@ -20,7 +19,10 @@ from aircraft_inputs import (
 )
 
 
-# Project directories
+# ==========================================
+# PROJECT DIRECTORIES
+# ==========================================
+
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 RESULTS_DIR = PROJECT_DIR / "results"
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
@@ -37,19 +39,25 @@ class AircraftAerodynamics(om.ExplicitComponent):
         self.add_input(
             'velocity', val=CRUISE_VELOCITY, units='m/s'
         )
+
         self.add_input(
             'density', val=AIR_DENSITY, units='kg/m**3'
         )
+
         self.add_input(
             'wing_area', val=WING_AREA, units='m**2'
         )
+
         self.add_input(
             'wing_span', val=WING_SPAN, units='m'
         )
+
         self.add_input('cl', val=LIFT_COEFFICIENT)
+
         self.add_input(
             'cd0', val=ZERO_LIFT_DRAG_COEFFICIENT
         )
+
         self.add_input(
             'oswald_efficiency', val=OSWALD_EFFICIENCY
         )
@@ -72,6 +80,7 @@ class AircraftAerodynamics(om.ExplicitComponent):
         e = inputs['oswald_efficiency']
 
         q = 0.5 * density * velocity**2
+
         aspect_ratio = span**2 / area
 
         cd = cd0 + cl**2 / (
@@ -96,6 +105,8 @@ problem.model.add_subsystem(
     promotes=['*']
 )
 
+# Weight calculation
+
 problem.model.add_subsystem(
     'weight',
     om.ExecComp(
@@ -106,6 +117,8 @@ problem.model.add_subsystem(
     ),
     promotes=['mass', 'gravity', 'aircraft_weight']
 )
+
+# Lift balance calculation
 
 problem.model.add_subsystem(
     'lift_balance',
@@ -119,7 +132,10 @@ problem.model.add_subsystem(
 )
 
 
-# Optimization settings
+# ==========================================
+# OPTIMIZATION SETTINGS
+# ==========================================
+
 problem.model.add_objective('drag', ref=37000.0)
 
 problem.model.add_design_var(
@@ -127,8 +143,13 @@ problem.model.add_design_var(
 )
 
 problem.model.add_constraint(
-    'lift_margin', lower=0.0, ref=588600.0
+    'lift_margin',
+    lower=0.0,
+    ref=AIRCRAFT_MASS * GRAVITY
 )
+
+# Aircraft mass remains a conceptual assumption.
+# Its actual mass basis is NOT VERIFIED.
 
 problem.model.set_input_defaults(
     'mass', val=AIRCRAFT_MASS, units='kg'
@@ -138,7 +159,11 @@ problem.model.set_input_defaults(
     'gravity', val=GRAVITY, units='m/s**2'
 )
 
+
+# Optimization driver
+
 problem.driver = om.ScipyOptimizeDriver()
+
 problem.driver.options['optimizer'] = 'SLSQP'
 problem.driver.options['maxiter'] = 100
 problem.driver.options['tol'] = 1e-6
@@ -200,6 +225,7 @@ optimized_lift = float(problem.get_val('lift')[0])
 optimized_drag = float(problem.get_val('drag')[0])
 optimized_cd = float(problem.get_val('cd')[0])
 optimized_ld = float(problem.get_val('ld_ratio')[0])
+
 aircraft_weight = float(
     problem.get_val('aircraft_weight')[0]
 )
@@ -243,6 +269,7 @@ optimized_data = {
         "CD",
         "L/D Ratio"
     ],
+
     "Baseline": [
         baseline_cl,
         baseline_lift,
@@ -250,6 +277,7 @@ optimized_data = {
         baseline_cd,
         baseline_ld
     ],
+
     "Optimized": [
         optimized_cl,
         optimized_lift,
@@ -271,8 +299,19 @@ pd.DataFrame([structural_results]).to_csv(
     index=False
 )
 
+
+# ==========================================
+# COMPLETION MESSAGE
+# ==========================================
+
 print("\nResults saved successfully:")
-print(RESULTS_DIR / "aircraft_mdao_results.csv")
-print(RESULTS_DIR / "structural_analysis_results.csv")
+
+print(
+    RESULTS_DIR / "aircraft_mdao_results.csv"
+)
+
+print(
+    RESULTS_DIR / "structural_analysis_results.csv"
+)
 
 print("\nAircraft MDAO analysis completed.")
