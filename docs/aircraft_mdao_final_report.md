@@ -294,7 +294,8 @@ Where \(\sigma_y\) is the assumed material yield strength.
 | Factor of Safety | 3.010 |
 | Stress margin | 216.36 MPa |
 | Tip deflection | 0.375 m |
-| Estimated spar mass | 3900.96 kg |
+| Estimated spar mass per wing | 3900.96 kg |
+| Estimated total spar mass, both wings | 7801.92 kg |
 
 ### 5.4 Structural Interpretation
 
@@ -318,7 +319,7 @@ Three load factor cases were analysed: 1.0, 1.5 and 2.0.
 | Bending stress (MPa) | 107.64 | 161.46 | 215.28 |
 | Factor of Safety | 3.010 | 2.007 | 1.505 |
 | Tip deflection (m) | 0.375 | 0.563 | 0.751 |
-| Spar mass (kg) | 3900.96 | 3900.96 | 3900.96 |
+| Spar mass per wing (kg) | 3900.96 | 3900.96 | 3900.96 |
 
 ### 6.2 Engineering Interpretation
 
@@ -330,6 +331,14 @@ The calculated factor of safety decreases as the applied load increases.
 - At load factor 1.5, the factor of safety is approximately 2.007.
 - At load factor 2.0, the factor of safety is approximately 1.505. These values remain preliminary and do not establish structural compliance.
 These results are preliminary calculations based on simplified geometry and material assumptions. They do not establish aircraft certification or structural compliance.
+
+### 6.3 Sensitivity Study Plots
+
+The structural response to increasing load factors is visualized using:
+
+- `plots/load_factor_stress.png` – Bending stress versus load factor, including the assumed yield-strength reference.
+- `plots/load_factor_fos.png` – Factor of safety versus load factor, including the FOS = 1.0 reference.
+- `results/load_factor_study.csv` – Numerical sensitivity study results.
 
 ## 7. Results Visualization and Dashboard
 
@@ -345,6 +354,8 @@ The dashboard presents the aerodynamic optimization and structural analysis resu
 - Factor of safety and bending stress.
 - Tip deflection and spar mass.
 - Wing lift distribution and bending moment plots.
+- Bending stress versus load factor.
+- Factor of safety versus load factor.
 
 The dashboard reads the analysis results from CSV files stored in the project directory.
 
@@ -389,6 +400,24 @@ The current project is a preliminary conceptual analysis. The following limitati
 6. Aeroelastic effects, fatigue, buckling, dynamic loads and detailed stress concentrations are not evaluated.
 7. The assumed structural material properties require validation.
 8. The calculated structural results are not a substitute for a complete aircraft structural substantiation process.
+
+### 9.1 Validation Evidence
+
+The conceptual model's saved results passed six computational checks. The structural model and load-factor study were rerun in a temporary copy and matched the saved CSV results.
+
+| Area | Evidence and status |
+|---|---|
+| Aircraft mass | [Mass ledger](project_mass_ledger.md) contains illustrative 60,000 kg scenarios. Actual mass closure remains unverified. |
+| Reference geometry | [Validation gap assessment](validation_gap_assessment.md) records the differences between the project and E195-E2 reference dimensions. |
+| Material | [Material property evidence](material_property_evidence.md) provides a typical yield-strength comparison. The actual material and allowables remain unverified. |
+| Spar geometry | [Spar geometry evidence](spar_geometry_evidence.md) checks the volume arithmetic for the assumed solid sections. Physical dimensions remain unverified. |
+| Bending and deflection | [Bending evidence](bending_calculation_evidence.md) and [tip deflection evidence](tip_deflection_evidence.md) compare the model with independent calculations. |
+| Load sharing | [Load-sharing assessment](load_sharing_assessment.md) illustrates sensitivity to hypothetical splits. Actual load paths remain unverified. |
+| Structural validation | [Structural assessment](structural_validation_assessment.md) records the six checks and remaining gaps. [Buckling, torsion and fatigue assessment](buckling_torsion_fatigue_assessment.md) identifies missing evidence. |
+
+The calculations support the conceptual model under its stated assumptions. Detailed physical validation and structural compliance remain open.
+
+The [actual aircraft reference comparison](actual_aircraft_reference_validation.md) records the E195-E2 reference limits and the differences in geometry. The 60,000 kg mass and operating mass remain assumptions. The conditional mass scenarios do not verify a real aircraft weight-and-balance statement.
 
 ## 10. Future Improvements
 
