@@ -1,5 +1,5 @@
-from aircraft_mdao import problem
-from structural_analysis import WingStructuralAnalysis
+from src.aircraft_mdao import problem
+from src.structural_analysis import WingStructuralAnalysis
 
 # Aerodynamic results
 optimized_lift = float(problem.get_val('lift')[0])

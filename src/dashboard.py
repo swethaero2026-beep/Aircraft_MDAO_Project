@@ -229,10 +229,16 @@ if load_file.exists():
             }
         )
 
+        fig_stress.add_hline(
+            y=324,
+            line_dash="dash",
+            annotation_text="Assumed Yield Strength (324 MPa)"
+        )
+
         st.plotly_chart(
-            fig_stress,
-            width="stretch",
-            key="stress_chart"
+             fig_stress,
+             width="stretch",
+             key="stress_chart"
         )
 
         fig_fos = px.line(

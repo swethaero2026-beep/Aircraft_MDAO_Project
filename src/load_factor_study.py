@@ -1,6 +1,5 @@
-
 import pandas as pd
-from structural_analysis import WingStructuralAnalysis
+from src.structural_analysis import WingStructuralAnalysis
 
 # Preliminary illustrative load factors
 LOAD_FACTORS = [1.0, 1.5, 2.0]
