@@ -24,8 +24,7 @@ The aerodynamic optimization is implemented using OpenMDAO. Structural calculati
 |---|---:|
 | Wing Span | 28 m |
 | Wing Area | 92 m² |
-| Aircraft Mass | 60,000 kg (Assumed
-Unverified) |
+| Aircraft Mass | 60,000 kg (assumed, unverified) |
 **Mass Assumption:** The aircraft mass of 60,000 kg is a conceptual assumed input and has not been validated through a detailed aircraft weight estimation or mass breakdown.
 | Cruise Velocity | 230 m/s |
 | Air Density | 0.4135 kg/m³ |
@@ -46,7 +45,8 @@ The optimization reduces drag while satisfying the specified lift constraint.
 | Factor of Safety | 3.010 |
 | Tip Deflection | 0.375 m |
 | Stress Margin | 216.36 MPa |
-| Spar Mass | 3900.96 kg |
+| Spar Mass per Wing | 3900.96 kg |
+| Total Spar Mass, Both Wings | 7801.92 kg |
 | Root Bending Moment | 1748617.99 N.m |
 ## 7. Load Factor Sensitivity Study
 | Load Factor | Stress (MPa) | Factor of Safety | Tip Deflection (m) |
@@ -54,7 +54,7 @@ The optimization reduces drag while satisfying the specified lift constraint.
 | 1.0 | 107.64 | 3.010 | 0.375 |
 | 1.5 | 161.46 | 2.007 | 0.563 |
 | 2.0 | 215.28 | 1.505 | 0.751 |
-Spar mass remains constant at 3900.96 kg in the current model.
+Spar mass per wing remains constant at 3900.96 kg in the current model.
 At load factor 2.0, the calculated factor of safety is approximately 1.505 under the equal-load-sharing assumption for two spars.
 ## 8. Interactive Dashboard
 The Streamlit dashboard presents:
@@ -96,6 +96,28 @@ This project is a conceptual educational aircraft analysis model.
 - Advanced multidisciplinary optimization
 - Model validation
 - Improved aircraft performance analysis
+## 13. Running and Checking the Project
+
+From the project directory in PowerShell, create the environment if needed and install dependencies.
+
+    python -m venv .venv
+    .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+Run the integrated analysis and load-factor study.
+
+    .\.venv\Scripts\python.exe -m src.run_integrated_analysis
+    .\.venv\Scripts\python.exe -m src.load_factor_study
+
+Launch the dashboard or check the saved structural results.
+
+    .\.venv\Scripts\python.exe -m streamlit run src/dashboard.py
+    .\.venv\Scripts\python.exe -B -m unittest discover -s tests -p "test_structural_validation.py" -v
+
+## 14. Validation Evidence
+
+The [technical report](docs/aircraft_mdao_final_report.md) links the [structural assessment](docs/structural_validation_assessment.md) and supporting evidence. The computational checks cover the conceptual model. Actual aircraft mass, material, geometry and physical structural validation remain unverified.
+
+
 ## Author
 Swetha M
 B.E. Aeronautical Engineering
