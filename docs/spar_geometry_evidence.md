@@ -32,3 +32,15 @@ The model uses a 14 m semi-span and two identical, linearly tapered solid rectan
 The [FAA airframe handbook](https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-31B_Aviation_Maintenance_Technician_Handbook.pdf#page=39) describes cap-and-web and built-up spar arrangements. The solid rectangles are a simplified model. Actual spar locations, cap and web dimensions, wing-box boundaries, connections and load sharing have not been established from aircraft drawings.
 
 Geometry arithmetic is checked for the stated assumptions. Physical geometry validation remains open until configuration-specific drawings and structural evidence are available. No model dimensions were changed.
+
+## E195-E2 dimensional comparison
+
+The [Embraer E-Jets E2 Airport Planning Manual, section 2.2](https://www.embraer.com/media/vmsjxvk5/e-jets-e2_apm_e-jetse2.pdf#page=18) lists a 35.12 m span for the E195-E2 and 103 m^2 reference wing area for the E190-E2 and E195-E2. The project uses 28 m and 92 m^2, respectively. These public external dimensions do not establish internal spar dimensions.
+
+The project span is approximately 20.3% smaller and its area approximately 10.7% smaller than the reference. The assumed solid rectangular spar geometry cannot be attributed to the E195-E2. No configuration-specific spar drawing was identified in this review.
+
+## Figeac E2 spar size evidence
+
+[Figeac Aéro's 2015/16 results presentation, slide 31](https://www.figeac-aero.com/sites/default/files/160106_figeac_presentation-resultats-semestriels-2015-2016-vdef.pdf#page=31) associates E190-E2 and E195-E2 with titanium spars described as having a large dimension exceeding 3 m. This is a reported size threshold. The presentation does not provide a complete drawing, exact length, cross-section, taper or spar location.
+
+The model's 14 m solid rectangular spar with its assumed root and tip dimensions cannot be verified against that threshold. Its volume and mass remain conceptual estimates. Configuration-specific drawings are still required to validate actual geometry.
