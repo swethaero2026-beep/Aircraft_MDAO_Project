@@ -24,3 +24,11 @@ Integrating over the 14 m semi-span gives 0.7224 m^3 per solid spar. Four spars 
 ## Status
 
 The volume arithmetic is consistent with the assumed solid geometry. The actual spar configuration, dimensions, material and mass remain unverified. This estimate excludes other wing components and is not a measured E195-E2 spar mass. A configuration-specific structural source would be required for physical validation.
+
+## Geometry review
+
+The model uses a 14 m semi-span and two identical, linearly tapered solid rectangles per wing. The root area is 0.0855 m^2 and the tip area is 0.0240 m^2 per spar. Integrating the area gives 0.7224 m^3 per spar and 2.8896 m^3 for four spars. At the assumed density this gives 7,801.92 kg for both wings.
+
+The [FAA airframe handbook](https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-31B_Aviation_Maintenance_Technician_Handbook.pdf#page=39) describes cap-and-web and built-up spar arrangements. The solid rectangles are a simplified model. Actual spar locations, cap and web dimensions, wing-box boundaries, connections and load sharing have not been established from aircraft drawings.
+
+Geometry arithmetic is checked for the stated assumptions. Physical geometry validation remains open until configuration-specific drawings and structural evidence are available. No model dimensions were changed.

@@ -28,3 +28,11 @@ The simplified spar geometry, material properties and equal load sharing remain 
 - [EASA type certificate data sheet IM.A.071, issue 27, section 5](https://www.easa.europa.eu/en/downloads/7382/en#page=41)
 - [Embraer E-Jets E2 Airport Planning Manual, section 2.2](https://www.embraer.com/media/vmsjxvk5/e-jets-e2_apm_e-jetse2.pdf#page=18)
 - [Project validation gap assessment](validation_gap_assessment.md)
+
+## ICAF 2021 fatigue evidence
+
+The [ICAF Brazil review](https://www.icaf.aero/ajax/showPDF.php?filename=ICAF+2021+National+Review+-+Brazil.pdf&pad=docs%2FNational_reviews%2F&year=2021) describes an E195-E2 full-scale fatigue test and a separate E190-E2 wing fatigue test. It notes differences between the wings. See section 7 and figures 7-3 and 7-6.
+
+This is evidence of a reference test programme. It provides no correlation for the project's 28 m wing or its assumed spar geometry and material. Project-specific physical structural validation remains open.
+
+The [Embraer E195-E2 specification](https://embraer.com/media/ue1bdfnq/e195-e2-spec-1.pdf) lists a 62,500 kg maximum takeoff weight. The applicable limit depends on configuration. The project's assumed 60,000 kg mass still needs a configuration-specific weight-and-balance statement.

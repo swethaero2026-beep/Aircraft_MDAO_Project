@@ -19,3 +19,9 @@ The comparison gives context for the assumed yield strength. It does not identif
 ## Status
 
 The assumed yield strength has a published typical comparison. Material selection and application-specific allowables remain unverified. Keep the existing inputs unchanged until an appropriate material specification and supporting data are established.
+
+## Manufacturer comparison
+
+[Kaiser Aluminum sheet and plate data, Table 7.2](https://online.kaiseraluminum.com/depot/PublicProductInformation/Document/1010/Kaiser_Aluminum_Sheet___Plate.pdf#page=15) lists minimum tensile yield values for 2024-T351 plate by specified thickness. For 0.250–0.499 in plate, the listed minimum is 42 ksi (approximately 289.6 MPa). For 3.001–4.000 in plate, it is 41 ksi (approximately 282.7 MPa). Consult the table footnotes and applicable product specification before using these values.
+
+The model's assumed 324 MPa exceeds both listed minima. The earlier typical-value comparison does not establish a design allowable. 2024-T351 is a comparison candidate only. The model remains at 70 GPa, 324 MPa and 2,700 kg/m^3. An actual material selection requires product form, thickness, direction, environment and applicable design allowables.
