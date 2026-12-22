@@ -36,3 +36,23 @@ The [ICAF Brazil review](https://www.icaf.aero/ajax/showPDF.php?filename=ICAF+20
 This is evidence of a reference test programme. It provides no correlation for the project's 28 m wing or its assumed spar geometry and material. Project-specific physical structural validation remains open.
 
 The [Embraer E195-E2 specification](https://embraer.com/media/ue1bdfnq/e195-e2-spec-1.pdf) lists a 62,500 kg maximum takeoff weight. The applicable limit depends on configuration. The project's assumed 60,000 kg mass still needs a configuration-specific weight-and-balance statement.
+
+## Evidence review — 22 December 2026
+
+| Area | Public reference evidence | Project validation status |
+|---|---|---|
+| Aircraft mass | Embraer planning limits and the EASA type certificate describe reference configurations. | Actual operating mass, component weights, centre of gravity and mission mass remain unverified. |
+| Spar material and dimensions | Figeac announced titanium spars for E190-E2/E195-E2 and described a large dimension exceeding 3 m. | Exact alloy, product specification, design allowables and complete dimensions remain unverified. The model uses assumed aluminium and solid rectangular geometry. |
+| Buckling and torsion | The current model contains bending calculations. | No substantiated buckling or torsion margins. Structural layout, loads, restraints and correlated analysis are needed. |
+| Fatigue | ICAF 2021 reports an E195-E2 full-scale fatigue test programme and a separate E190-E2 wing fatigue test. | No project-specific fatigue spectrum, damage-tolerance substantiation or correlated life prediction. |
+| Physical testing | ICAF describes the reference test programme. | No project-specific physical test results or validated correlation were supplied. |
+
+The saved-result numerical test suite passed all six checks on 22 December 2026. These checks verify arithmetic under the model assumptions. They do not establish aircraft airworthiness or physical validation.
+
+### Sources
+
+- [Embraer E-Jets E2 Airport Planning Manual](https://www.embraer.com/media/vmsjxvk5/e-jets-e2_apm_e-jetse2.pdf)
+- [EASA ERJ 190 type certificate data sheet index](https://www.easa.europa.eu/en/document-library/type-certificates/aircraft-cs-25-cs-22-cs-23-cs-vla-cs-lsa/easaima071-embraer-erj-190)
+- [Figeac Aéro public filing](https://echanges.dila.gouv.fr/OPENDATA/AMF/ACT/2015/10/FCACT032168_20151012.pdf)
+- [Figeac Aéro presentation, slide 31](https://www.figeac-aero.com/sites/default/files/160106_figeac_presentation-resultats-semestriels-2015-2016-vdef.pdf#page=31)
+- [ICAF 2021 Brazil review, section 7](https://www.icaf.aero/ajax/showPDF.php?filename=ICAF+2021+National+Review+-+Brazil.pdf&pad=docs%2FNational_reviews%2F&year=2021)
